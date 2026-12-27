@@ -15,9 +15,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project
+      - name: Extract StudyTube project
         run: |
-          unzip -o pm.zip -d project
+          unzip -o studytube-dec-27-2026-6-05-13-pm.zip -d project
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -25,13 +25,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build APK
+      - name: Locate Android project
         run: |
-          WRAPPER=$(find project -type f -name gradlew | head -n 1)
-          if [ -z "$WRAPPER" ]; then
-            echo "Gradle wrapper not found"
-            exit 1
-          fi
+          find project -name gradlew -type f
+          test -n "$(find project -name gradlew -type f)"
+
+      - name: Build debug APK
+        run: |
+          WRAPPER=$(find project -name gradlew -type f | head -n 1)
           PROJECT_DIR=$(dirname "$WRAPPER")
           cd "$PROJECT_DIR"
           chmod +x gradlew
